@@ -1,0 +1,49 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="mb-4">
+                    <i class="bi bi-plus-circle"></i> Add Food Item
+                </h2>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_name" class="form-label">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_description" class="form-label">Description</label>
+                        {{ form.description }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_price" class="form-label">Price</label>
+                        {{ form.price }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_image" class="form-label">Image</label>
+                        {{ form.image }}
+                    </div>
+                    <div class="mb-3 form-check">
+                        {{ form.is_available }}
+                        <label class="form-check-label" for="id_is_available">
+                            Available
+                        </label>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Add Food Item
+                        </button>
+                        <a href="{% url 'manage_food_items' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

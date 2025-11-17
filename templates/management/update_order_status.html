@@ -1,0 +1,53 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="mb-4">
+                    <i class="bi bi-pencil"></i> Update Order Status
+                </h2>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>Order Details #{{ order.id }}</h5>
+                        <p><strong>Customer:</strong> {{ order.customer.username }}</p>
+                        <p><strong>Food Item:</strong> {{ order.food_item.name }}</p>
+                        <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                        <p><strong>Total Price:</strong> ₹{{ order.total_price }}</p>
+                        <p><strong>Current Status:</strong>
+                            <span class="status-badge status-{{ order.status|lower|slugify }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="status" class="form-label">New Status</label>
+                        <select name="status" id="status" class="form-select" required>
+                            {% for value, label in order.STATUS_CHOICES %}
+                                <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Update Status
+                        </button>
+                        <a href="{% url 'manage_orders' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

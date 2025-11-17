@@ -1,0 +1,62 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="mb-4">
+                    <i class="bi bi-cart-plus"></i> Place Order
+                </h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        {% if food_item.image %}
+                            <img src="{{ food_item.image.url }}" class="img-fluid rounded" alt="{{ food_item.name }}">
+                        {% else %}
+                            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="bi bi-image display-1 text-muted"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <h3>{{ food_item.name }}</h3>
+                        <p class="text-muted">{{ food_item.description }}</p>
+                        <h4 class="text-primary">₹{{ food_item.price }} per item</h4>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.food_item }}
+                    <div class="mb-3">
+                        <label for="id_quantity" class="form-label">Quantity</label>
+                        {{ form.quantity }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_delivery_address" class="form-label">Delivery Address</label>
+                        {{ form.delivery_address }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_mobile_number" class="form-label">Mobile Number</label>
+                        {{ form.mobile_number }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_payment_method" class="form-label">Payment Method</label>
+                        {{ form.payment_method }}
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Place Order
+                        </button>
+                        <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Menu
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,56 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+        <i class="bi bi-egg-fried"></i> Manage Food Items
+    </h2>
+    <a href="{% url 'add_food_item' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Food Item
+    </a>
+</div>
+
+{% if food_items %}
+    <div class="row g-4">
+        {% for food in food_items %}
+        <div class="col-md-4">
+            <div class="card">
+                {% if food.image %}
+                    <img src="{{ food.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="{{ food.name }}">
+                {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="bi bi-image display-1 text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ food.name }}</h5>
+                    <p class="card-text text-muted">{{ food.description|truncatewords:10 }}</p>
+                    <p class="card-text"><strong>Price:</strong> ₹{{ food.price }}</p>
+                    <p class="card-text">
+                        <strong>Status:</strong>
+                        {% if food.is_available %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Unavailable</span>
+                        {% endif %}
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'edit_food_item' food.id %}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <a href="{% url 'delete_food_item' food.id %}" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i> No food items found. <a href="{% url 'add_food_item' %}">Add one now</a>
+    </div>
+{% endif %}
+{% endblock %}
+

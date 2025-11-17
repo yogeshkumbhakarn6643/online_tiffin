@@ -1,0 +1,137 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="mb-4">
+                    <i class="bi bi-receipt"></i> Order Details #{{ order.id }}
+                </h3>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Food Item:</strong> {{ order.food_item.name }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Quantity:</strong> {{ order.quantity }}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Total Price:</strong> ₹{{ order.total_price }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Payment Method:</strong> {{ order.get_payment_method_display }}
+                    </div>
+                </div>
+
+                {% if order.delivery_boy_name %}
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Delivery Boy:</strong> {{ order.delivery_boy_name }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Delivery Boy Mobile:</strong> {{ order.delivery_boy_mobile }}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="mb-3">
+                    <strong>Delivery Address:</strong><br>
+                    {{ order.delivery_address }}
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Mobile Number:</strong> {{ order.mobile_number }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Status:</strong>
+                        <span class="status-badge status-{{ order.status|lower|slugify }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Order Date:</strong> {{ order.created_at|date:"F d, Y H:i" }}
+                </div>
+            </div>
+        </div>
+
+        {% if order.status == 'DELIVERED' %}
+        <div class="card">
+            <div class="card-body">
+                <h4 class="mb-3">
+                    <i class="bi bi-star"></i> Feedback
+                </h4>
+                
+                {% if feedback_exists %}
+                    <div class="alert alert-success">
+                        <h5>Your Feedback:</h5>
+                        <p><strong>Rating:</strong> 
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= feedback.rating %}
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                {% else %}
+                                    <i class="bi bi-star text-muted"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </p>
+                        <p><strong>Comment:</strong> {{ feedback.comment }}</p>
+                        <small class="text-muted">Submitted on {{ feedback.created_at|date:"F d, Y" }}</small>
+                    </div>
+                {% else %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_rating" class="form-label">Rating</label>
+                            {{ form.rating }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_comment" class="form-label">Comment</label>
+                            {{ form.comment }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Submit Feedback
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Order Status Timeline</h5>
+                <div class="timeline">
+                    <div class="mb-2 {% if order.status != 'PENDING' %}text-success{% endif %}">
+                        <i class="bi bi-circle-fill"></i> Pending
+                    </div>
+                    <div class="mb-2 {% if order.status in 'ACCEPTED,PREPARING,OUT_FOR_DELIVERY,DELIVERED' %}text-success{% endif %}">
+                        <i class="bi bi-circle-fill"></i> Accepted
+                    </div>
+                    <div class="mb-2 {% if order.status in 'PREPARING,OUT_FOR_DELIVERY,DELIVERED' %}text-success{% endif %}">
+                        <i class="bi bi-circle-fill"></i> Preparing
+                    </div>
+                    <div class="mb-2 {% if order.status in 'OUT_FOR_DELIVERY,DELIVERED' %}text-success{% endif %}">
+                        <i class="bi bi-circle-fill"></i> Out for Delivery
+                    </div>
+                    <div class="mb-2 {% if order.status == 'DELIVERED' %}text-success{% endif %}">
+                        <i class="bi bi-circle-fill"></i> Delivered
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'my_orders' %}" class="btn btn-outline-secondary mt-3">
+    <i class="bi bi-arrow-left"></i> Back to Orders
+</a>
+{% endblock %}
+

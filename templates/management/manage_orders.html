@@ -1,0 +1,72 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="mb-3">
+        <i class="bi bi-cart-check"></i> Manage Orders
+    </h2>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Filter by Status</h5>
+        <div class="btn-group" role="group">
+            <a href="{% url 'manage_orders' %}" class="btn btn-outline-secondary {% if not status_filter %}active{% endif %}">All</a>
+            <a href="{% url 'manage_orders' %}?status=PENDING" class="btn btn-outline-warning {% if status_filter == 'PENDING' %}active{% endif %}">Pending</a>
+            <a href="{% url 'manage_orders' %}?status=ACCEPTED" class="btn btn-outline-info {% if status_filter == 'ACCEPTED' %}active{% endif %}">Accepted</a>
+            <a href="{% url 'manage_orders' %}?status=PREPARING" class="btn btn-outline-primary {% if status_filter == 'PREPARING' %}active{% endif %}">Preparing</a>
+            <a href="{% url 'manage_orders' %}?status=OUT_FOR_DELIVERY" class="btn btn-outline-purple {% if status_filter == 'OUT_FOR_DELIVERY' %}active{% endif %}">Out for Delivery</a>
+            <a href="{% url 'manage_orders' %}?status=DELIVERED" class="btn btn-outline-success {% if status_filter == 'DELIVERED' %}active{% endif %}">Delivered</a>
+            <a href="{% url 'manage_orders' %}?status=CANCELLED" class="btn btn-outline-danger {% if status_filter == 'CANCELLED' %}active{% endif %}">Cancelled</a>
+        </div>
+    </div>
+</div>
+
+{% if orders %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Food Item</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.customer.username }}</td>
+                    <td>{{ order.food_item.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹{{ order.total_price }}</td>
+                    <td>{{ order.get_payment_method_display }}</td>
+                    <td>
+                        <span class="status-badge status-{{ order.status|lower|slugify }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'update_order_status' order.id %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i> Update Status
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i> No orders found.
+    </div>
+{% endif %}
+{% endblock %}
+

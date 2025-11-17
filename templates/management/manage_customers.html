@@ -1,0 +1,45 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="mb-3">
+        <i class="bi bi-people"></i> Manage Customers
+    </h2>
+</div>
+
+{% if customers %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Address</th>
+                    <th>Joined Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.user.id }}</td>
+                    <td>{{ customer.user.username }}</td>
+                    <td>{{ customer.user.get_full_name }}</td>
+                    <td>{{ customer.user.email }}</td>
+                    <td>{{ customer.mobile }}</td>
+                    <td>{{ customer.address|truncatewords:5 }}</td>
+                    <td>{{ customer.created_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i> No customers found.
+    </div>
+{% endif %}
+{% endblock %}
+
